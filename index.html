@@ -2,70 +2,158 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Tai Tong - Professional Software Developer</title>
-    <script type="module" crossorigin src="/assets/index-D0-RALmz.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BVvXgyXE.css">
+    <script type="module" crossorigin src="/assets/index-BuzJ91Mm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Da9PeF4L.css">
   </head>
   <body>
-    <main class="site">
-      <div class="gameboy-frame">
-        <div class="screen-bezel">
-          <div class="lcd-frame">
-            <canvas id="gameCanvas" width="640" height="480"></canvas>
-          </div>
+    <!-- Full-Viewport 3D Bright White Matte Room & Tabletop Canvas -->
+    <div id="studioStage" class="studio-stage" aria-label="3D Game Boy on white matte table"></div>
+
+    <!-- Minimal Floating Studio HUD -->
+    <header class="hud-top">
+      <div class="status-pill" id="cartStatusPill">
+        <span class="status-led" id="hudLed"></span>
+        <span class="status-title" id="hudCartName">CASINO HOLD'EM</span>
+        <span class="status-meta" id="hudTelemetry">DMG-01 · 60 FPS</span>
+      </div>
+
+      <div class="toolbar-cluster">
+        <div class="segmented" role="group" aria-label="Camera angle">
+          <button class="seg-btn active" data-cam="table" type="button">Table</button>
+          <button class="seg-btn" data-cam="focus" type="button">Focus</button>
+          <button class="seg-btn" data-cam="inspect" type="button">Inspect</button>
+          <button id="resumeCamBtn" class="seg-btn hidden" data-cam="resume" type="button">Resume</button>
+        </div>
+
+        <button id="loadRomBtn" class="studio-btn primary" type="button">
+          Load .GB ROM
+        </button>
+        <input id="romFileInput" type="file" accept=".gb,.gbc,.bin" hidden />
+
+        <button id="displaySettingsBtn" class="studio-btn" type="button" aria-expanded="false">
+          Display
+        </button>
+
+        <button id="audioToggleBtn" class="studio-btn" type="button" aria-label="Toggle sound">
+          Sound: On
+        </button>
+
+        <button id="rewardsToggleBtn" class="studio-btn" type="button" aria-expanded="false">
+          Rewards <span id="rewardsBadge" class="badge">0/10</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Display / Emulator Settings Popover -->
+    <aside id="displayPopover" class="studio-popover hidden" aria-label="Display and emulator settings">
+      <div class="popover-row">
+        <label for="contrastSlider">LCD Contrast</label>
+        <input id="contrastSlider" type="range" min="0" max="100" value="56" />
+      </div>
+      <div class="popover-row">
+        <label>LCD Tint</label>
+        <div class="segmented compact">
+          <button class="seg-btn active" data-palette="0" type="button">DMG Olive</button>
+          <button class="seg-btn" data-palette="1" type="button">Pocket</button>
         </div>
       </div>
-      <section id="experience" class="experience locked" aria-live="polite">
-        <h1 class="experience-title">Challenge</h1>
-        <p class="experience-status">Win 3 rounds against the CPU to unlock.</p>
-        <button id="skipUnlocks" class="skip-button" type="button">
-          Win 5 and show
-          <span class="skip-tooltip"
-            >Skip the gimmick and show the results.</span
+      <div class="popover-row" id="romSpeedRow">
+        <label>ROM Speed</label>
+        <div class="segmented compact">
+          <button class="seg-btn active" data-speed="1" type="button">1×</button>
+          <button class="seg-btn" data-speed="2" type="button">2×</button>
+          <button class="seg-btn" data-speed="4" type="button">4×</button>
+        </div>
+      </div>
+      <div class="popover-actions">
+        <button id="runDemoRomBtn" class="studio-btn small" type="button">SM83 Demo</button>
+        <button id="rebootBtn" class="studio-btn small" type="button">Reboot FW</button>
+        <button id="powerToggleBtn" class="studio-btn small" type="button">Power: On</button>
+      </div>
+    </aside>
+
+    <!-- Challenge / Portfolio Rewards Drawer (clean matte white studio aesthetic) -->
+    <section id="experience" class="experience locked drawer-closed" aria-live="polite">
+      <div class="drawer-header">
+        <h1 class="experience-title">Table Challenge</h1>
+        <button id="closeRewardsBtn" class="icon-close" type="button" aria-label="Close rewards">✕</button>
+      </div>
+      <p class="experience-status">Win 3 rounds against the CPU to unlock.</p>
+      <button id="skipUnlocks" class="skip-button" type="button">
+        Unlock all previews
+        <span class="skip-tooltip">Skip the casino challenge and show all rewards.</span>
+      </button>
+      <div class="experience-content">
+        <div class="experience-block locked" data-unlock="linkedin">
+          <p class="experience-line">LinkedIn</p>
+          <p class="experience-sub">Unlock at 3 wins.</p>
+          <a
+            class="experience-link"
+            href="https://www.linkedin.com/in/tairtong/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn Profile</a
           >
-        </button>
-        <div class="experience-content">
-          <div class="experience-block locked" data-unlock="linkedin">
-            <p class="experience-line">Linkedin</p>
-            <p class="experience-line">Unlock at 3 wins.</p>
-            <a
-              class="experience-link"
-              href="https://www.linkedin.com/in/tairtong/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn Profile</a
-            >
-          </div>
-          <div class="experience-block locked" data-unlock="resume">
-            <p class="experience-line">Resume PDF</p>
-            <p class="experience-line">Unlock at 5 wins.</p>
-            <a
-              class="experience-link"
-              href="/TaiRuiTong-Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Download Resume</a
-            >
-          </div>
         </div>
-        <button id="resetProgress" class="reset-button" type="button">
-          Reset Unlocks
-        </button>
-      </section>
-    </main>
-    <div class="mobile-controls" aria-label="Game controls">
-      <div class="mobile-pad">
-        <button class="dpad up" data-key="ArrowUp" type="button" aria-label="Up"></button>
-        <button class="dpad left" data-key="ArrowLeft" type="button" aria-label="Left"></button>
-        <button class="dpad right" data-key="ArrowRight" type="button" aria-label="Right"></button>
-        <button class="dpad down" data-key="ArrowDown" type="button" aria-label="Down"></button>
+        <div class="experience-block locked" data-unlock="resume">
+          <p class="experience-line">Resume PDF</p>
+          <p class="experience-sub">Unlock at 5 wins.</p>
+          <a
+            class="experience-link"
+            href="/TaiRuiTong-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Download Resume</a
+          >
+        </div>
+        <div class="experience-block locked" data-unlock="photo">
+          <p class="experience-line">Photo Reward</p>
+          <p class="experience-sub">Unlock at 10 wins.</p>
+          <img class="reward-photo" src="/tai.jpeg" alt="Tai Rui Tong" />
+        </div>
       </div>
-      <button id="skipUnlocksMobile" class="start-button" type="button">Skip &amp; Show</button>
-      <div class="mobile-actions">
-        <button class="action-button" data-key="Space" type="button">A</button>
-        <button class="action-button" data-key="Escape" type="button">B</button>
+      <button id="resetProgress" class="reset-button" type="button">
+        Reset Unlocks
+      </button>
+    </section>
+
+    <!-- Bottom Minimal Cartridge Switcher + Controls Hint -->
+    <footer class="hud-bottom">
+      <div class="cart-dock" role="group" aria-label="Swap game cartridge">
+        <button class="cart-chip active" data-cart="poker" type="button">
+          <span class="chip-dot poker"></span>Hold'em Poker
+        </button>
+        <button class="cart-chip" data-cart="blackjack" type="button">
+          <span class="chip-dot blackjack"></span>21 Blackjack
+        </button>
+        <button class="cart-chip" data-cart="snake" type="button">
+          <span class="chip-dot snake"></span>Snake DX
+        </button>
+        <button class="cart-chip" data-cart="rom" type="button">
+          <span class="chip-dot rom"></span>Ever-Cart (.GB)
+        </button>
+      </div>
+      <p class="controls-hint">
+        Click cartridges on the table to swap · Drag to orbit · Arrows/WASD: D-Pad · Z/Space: A · X/Esc: B · Enter: Start · Shift: Select
+      </p>
+    </footer>
+
+    <!-- Floating 3D Cartridge Hover Tooltip -->
+    <div id="cartTooltip" class="cart-tooltip hidden" role="tooltip">
+      <strong id="tooltipTitle"></strong>
+      <span id="tooltipSubtitle">Click to insert cartridge</span>
+    </div>
+
+    <!-- Full-Window Drag-and-Drop .GB ROM Overlay -->
+    <div id="dropOverlay" class="drop-overlay hidden" aria-hidden="true">
+      <div class="drop-card">
+        <div class="drop-icon">⬇</div>
+        <h2>Drop Game Boy ROM</h2>
+        <p>Inserts directly into the 3D Ever-Cart (.gb / .gbc)</p>
       </div>
     </div>
+
   </body>
 </html>
